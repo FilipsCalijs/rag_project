@@ -1,48 +1,51 @@
-# Langchain RAG Tutorial
+# Mini RAG Q&A System with FastAPI
 
-## Install dependencies
+A small FastAPI-based Retrieval-Augmented Generation (RAG) service that answers questions about a small set of local documents using OpenAI API, with token streaming, cost budget guardrails, and source citation.
 
-1. Do the following before installing the dependencies found in `requirements.txt` file because of current challenges installing `onnxruntime` through `pip install onnxruntime`. 
+---
 
-    - For MacOS users, a workaround is to first install `onnxruntime` dependency for `chromadb` using:
+## 🧩 Features
 
-    ```python
-     conda install onnxruntime -c conda-forge
-    ```
-    See this [thread](https://github.com/microsoft/onnxruntime/issues/11037) for additonal help if needed. 
+- 📄 Ingests and splits local documents (up to 2MB total)
+- 🤖 Uses OpenAI for embeddings and answer generation
+- 🧠 Hybrid retrieval with Chroma vector store
+- 💬 Streaming responses using Server-Sent Events (SSE)
+- 💸 Cost guardrails: enforce budget per request
+- 📚 Source citation in answers
 
-     - For Windows users, follow the guide [here](https://github.com/bycloudai/InstallVSBuildToolsWindows?tab=readme-ov-file) to install the Microsoft C++ Build Tools. Be sure to follow through to the last step to set the enviroment variable path.
+---
 
+## ⚙️ Requirements
 
-2. Now run this command to install dependenies in the `requirements.txt` file. 
+- Python 3.10+
+- OpenAI API key (`OPENAI_API_KEY` in `.env`)
+- Dependencies listed in `requirements.txt`
 
-```python
+---
+
+## 📦 Setup
+
+```bash
+git clone https://github.com/yourname/langchain-rag-tutorial.git
+cd langchain-rag-tutorial
+python -m venv venv
+source venv/bin/activate  # or `venv\Scripts\activate` on Windows
 pip install -r requirements.txt
-```
+rm -rf chroma chunk_hashes.json       
 
-3. Install markdown depenendies with: 
 
-```python
-pip install "unstructured[md]"
-```
+uvicorn app:app --reload
+curl -X POST http://localhost:8000/ingest
 
-## Create database
 
-Create the Chroma DB.
+curl -N -X POST http://localhost:8000/ask -H "Content-Type: application/json" -d '{"question":"What is space?", "max_tokens":100, "budget_usd":0.01}'
+curl -X POST http://localhost:8000/ask -H "Content-Type: application/json" -d '{}'
 
-```python
-python create_database.py
-```
+# {"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"answer":"No relevant context found.","citations":[],"usage":{}}{"error":"Rate limit exceeded"}{"error":"Rate limit exceeded"}%  
 
-## Query the database
+make test
 
-Query the Chroma DB.
+make eval
 
-```python
-python query_data.py "How does Alice meet the Mad Hatter?"
-```
-
-> You'll also need to set up an OpenAI account (and set the OpenAI key in your environment variable) for this to work.
-
-Here is a step-by-step tutorial video: [RAG+Langchain Python Project: Easy AI/Chat For Your Docs](https://www.youtube.com/watch?v=tcqEUSNCn8I&ab_channel=pixegami).
-# rag_project
+docker build -t my-rag-app .                   
+docker run -p 8000:8000 my-rag-app

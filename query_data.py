@@ -8,6 +8,12 @@ from langchain.schema import SystemMessage, HumanMessage
 
 CHROMA_PATH = "chroma"
 RELEVANCE_THRESHOLD = 0.7
+from dotenv import load_dotenv
+load_dotenv()  # <- ЗАГРУЖАЕМ .env, чтобы переменные окружения были доступны
+
+# теперь можно импортировать и использовать OpenAIEmbeddings
+from langchain_openai import OpenAIEmbeddings
+
 TOP_K = 5  # Можно увеличить число кандидатов для фильтрации
 
 PROMPT_TEMPLATE = """
@@ -19,6 +25,7 @@ Answer the question based only on the following context:
 
 Answer the question based on the above context: {question}
 """
+
 def main():
     # Парсим аргумент командной строки — вопрос
     parser = argparse.ArgumentParser()

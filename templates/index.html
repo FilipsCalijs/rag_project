@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>RAG Q&A</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2em; }
+    input[type="text"] { width: 60%; padding: 0.5em; }
+    button { padding: 0.5em 1em; }
+    .answer { margin-top: 2em; padding: 1em; background: #f0f0f0; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>❓ Вопрос к RAG-системе</h1>
+  <form method="post" action="/ask_web">
+    <input type="text" name="question" placeholder="Введите вопрос..." required>
+    <button type="submit">Спросить</button>
+  </form>
+
+  {% if answer %}
+    <div class="answer">
+      <h2>Ответ:</h2>
+      <p>{{ answer }}</p>
+
+      <h3>Источники:</h3>
+      <ul>
+        {% for c in citations %}
+          <li>{{ c.source }} — score: {{ "%.4f"|format(c.score) }}</li>
+        {% endfor %}
+      </ul>
+
+      <p><strong>Извлечено документов:</strong> {{ usage.retrieved_docs }}</p>
+      <p><strong>Макс. токенов:</strong> {{ usage.max_tokens }}</p>
+    </div>
+  {% endif %}
+</body>
+</html>

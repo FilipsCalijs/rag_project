@@ -1,4 +1,3 @@
-# query_utils.py
 from pathlib import Path
 from langchain.embeddings import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
@@ -21,6 +20,11 @@ Answer the question based on the above context: {question}
 """
 
 def ask_question(question: str):
+    """
+    Принимает вопрос (строку),
+    возвращает ответ и список источников.
+    """
+
     if not Path(CHROMA_PATH).exists():
         raise ValueError("No index found. Please ingest documents first.")
 

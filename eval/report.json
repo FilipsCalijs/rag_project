@@ -1,0 +1,125 @@
+{
+  "results": [
+    {
+      "question": "What is ocean depths?",
+      "similarity": 0.0,
+      "has_citation": true,
+      "latency": 1.6771020889282227,
+      "cost": 0.000495,
+      "answer": "Oceandepthsrefertothevariouszonesthatexistbasedondepthwithintheocean.ThesezonesincludetheEpipelagicZone(0-200m),MesopelagicZone(200-1,000m),BathypelagicZone(1,000-4,000m),AbyssopelagicZone(4,000-6,000m),andHadalpelagicZone(6,000m+),eachwithitsownuniquecharacteristicsandspeciesthathaveadaptedtotheextremeconditionsfoundatdifferentdepths[1],[2].",
+      "citations": [
+        {
+          "chunk_hash": "97905a528604d0044dcf055dfa74f786",
+          "source": "docs/ocean_depths copy.txt",
+          "start_index": 0
+        },
+        {
+          "start_index": 0,
+          "source": "docs/ocean_depths copy 2.txt",
+          "chunk_hash": "97905a528604d0044dcf055dfa74f786"
+        }
+      ]
+    },
+    {
+      "question": "What is a neutron star?",
+      "similarity": 0.0,
+      "has_citation": true,
+      "latency": 1.2254397869110107,
+      "cost": 0.000165,
+      "answer": "Basedontheprovidedcontext,aneutronstarisatypeofcelestialobjectthatcanspinatarateof600timespersecond[4].",
+      "citations": [
+        {
+          "start_index": 0,
+          "source": "docs/space.txt",
+          "chunk_hash": "cc17077440e903ea7c45c081cf82e095"
+        }
+      ]
+    },
+    {
+      "question": "Explain the Hadalpelagic Zone.",
+      "similarity": 0.0,
+      "has_citation": true,
+      "latency": 1.8104820251464844,
+      "cost": 0.000474,
+      "answer": "TheHadalpelagicZoneisthedeepestregionoftheocean,startingatdepthsbelow6,000meters[1,2].Thiszoneincludestheoceantrenches,whicharesomeofthedeepestpartsoftheEarth'soceans.DuetotheextremedepthandhighpressureintheHadalpelagicZone,itisaverychallengingenvironmentforlife.Despitetheseharshconditions,uniquespecieshaveadaptedtosurviveinthisextremeenvironment[1,2].",
+      "citations": [
+        {
+          "start_index": 0,
+          "chunk_hash": "97905a528604d0044dcf055dfa74f786",
+          "source": "docs/ocean_depths copy.txt"
+        },
+        {
+          "start_index": 0,
+          "chunk_hash": "97905a528604d0044dcf055dfa74f786",
+          "source": "docs/ocean_depths copy 2.txt"
+        }
+      ]
+    },
+    {
+      "question": "What is the estimated token count for documents?",
+      "similarity": 0.0,
+      "has_citation": false,
+      "latency": 0.34308886528015137,
+      "cost": 0.0,
+      "answer": "",
+      "citations": []
+    },
+    {
+      "question": "How do you enforce budget in the system?",
+      "similarity": 0.0,
+      "has_citation": false,
+      "latency": 0.36029696464538574,
+      "cost": 0.0,
+      "answer": "",
+      "citations": []
+    },
+    {
+      "question": "What is the purpose of the Chroma vector store?",
+      "similarity": 0.0,
+      "has_citation": false,
+      "latency": 0.45912599563598633,
+      "cost": 0.0,
+      "answer": "",
+      "citations": []
+    },
+    {
+      "question": "What is the maximum chunk size configured?",
+      "similarity": 0.0,
+      "has_citation": false,
+      "latency": 0.4292922019958496,
+      "cost": 0.0,
+      "answer": "",
+      "citations": []
+    },
+    {
+      "question": "How is the relevance threshold used?",
+      "similarity": 0.0,
+      "has_citation": false,
+      "latency": 1.0787618160247803,
+      "cost": 0.0,
+      "answer": "",
+      "citations": []
+    },
+    {
+      "question": "What does the ingestion endpoint do?",
+      "similarity": 0.0,
+      "has_citation": false,
+      "latency": 0.39744091033935547,
+      "cost": 0.0,
+      "answer": "",
+      "citations": []
+    },
+    {
+      "question": "How do you handle streaming responses?",
+      "similarity": 0.0,
+      "has_citation": false,
+      "latency": 0.34981226921081543,
+      "cost": 0.0,
+      "answer": "",
+      "citations": []
+    }
+  ],
+  "avg_latency_sec": 0.8130842924118042,
+  "avg_cost_usd": 0.0001134,
+  "total_tests": 10
+}

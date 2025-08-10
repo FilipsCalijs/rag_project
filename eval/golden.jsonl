@@ -1,0 +1,10 @@
+{"question":"What is ocean depths?","answer":"Space is the vast, seemingly infinite expanse that exists beyond Earth's atmosphere, containing stars, planets, and galaxies."}
+{"question":"What is a neutron star?","answer":"A neutron star is a dense stellar remnant composed mostly of neutrons, formed after a supernova."}
+{"question":"Explain the Hadalpelagic Zone.","answer":"The Hadalpelagic Zone is the deepest part of the ocean, found in ocean trenches below 6,000 meters."}
+{"question":"What is the estimated token count for documents?","answer":"Estimated token count depends on document length and chunk size but is roughly total characters divided by 4."}
+{"question":"How do you enforce budget in the system?","answer":"The budget is enforced by calculating token costs before and during generation and stopping if exceeded."}
+{"question":"What is the purpose of the Chroma vector store?","answer":"Chroma stores document embeddings to enable fast similarity search during retrieval."}
+{"question":"What is the maximum chunk size configured?","answer":"The maximum chunk size is 1000 characters per chunk."}
+{"question":"How is the relevance threshold used?","answer":"It filters retrieved chunks to those with similarity scores above 0.7."}
+{"question":"What does the ingestion endpoint do?","answer":"It loads documents, splits them into chunks, creates embeddings, and saves them in the vector store."}
+{"question":"How do you handle streaming responses?","answer":"Using Server-Sent Events, tokens are sent incrementally, followed by a done event with metadata."}

@@ -1,0 +1,9 @@
+The ocean is divided into several zones based on depth:
+
+- Epipelagic Zone (0–200m): Sunlight zone.
+- Mesopelagic Zone (200–1,000m): Twilight zone.
+- Bathypelagic Zone (1,000–4,000m): Midnight zone.
+- Abyssopelagic Zone (4,000–6,000m): Abyss.
+- Hadalpelagic Zone (6,000m+): Trenches.
+
+Each zone hosts unique species adapted to extreme conditions.
